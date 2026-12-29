@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Menu Program</title>
+</head>
+<body>
+
+<h2 id="heading">DOM Operations</h2>
+
+<input type="text" id="text" placeholder="Enter text">
+
+<br><br>
+
+<input type="number" id="num1" placeholder="Number 1">
+<input type="number" id="num2" placeholder="Number 2">
+
+<br><br>
+
+<button onclick="menu(1)">Read Text</button>
+<button onclick="menu(2)">Add Numbers</button>
+<button onclick="menu(3)">Change CSS</button>
+<button onclick="menu(4)">Exit</button>
+
+<p id="result"></p>
+
+<script>
+
+function menu(choice) {
+
+    let result = document.getElementById("result");
+
+    switch(choice) {
+
+        case 1:
+            let text = document.getElementById("text").value;
+            result.innerHTML = text;
+            break;
+
+        case 2:
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+
+            result.innerHTML = "Sum = " + (a + b);
+            break;
+
+        case 3:
+            document.getElementById("heading").style.color = "red";
+            result.innerHTML = "CSS Changed";
+            break;
+
+        case 4:
+            result.innerHTML = "Program Exited";
+            break;
+
+        default:
+            result.innerHTML = "Invalid Choice";
+    }
+}
+
+</script>
+
+</body>
+</html>
